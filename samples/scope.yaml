@@ -1,0 +1,20 @@
+# Scope allowlist for the synthetic "Example Corp" external assessment.
+# The tool refuses any asset not matched here. Keep this file under change
+# control alongside the signed authorization letter it reflects.
+engagement: "Example Corp external attack-surface review (synthetic)"
+authorized_by: "security-lead@example.com (RoE v1.2, 2026-10-01)"
+
+# Live TCP scanning is OFF. Set to true only for hosts you control
+# (the test-suite uses a separate scope file that allows 127.0.0.1).
+allow_live: false
+
+targets:
+  - 203.0.113.0/24
+  - example.com
+  - "*.example.com"
+  - examplecorp-backups.s3.amazonaws.com
+  - examplecorp-static.s3.amazonaws.com
+  - examplecorp-uploads.s3.amazonaws.com
+
+exclude:
+  - 203.0.113.250     # shared load balancer owned by the ISP - not ours

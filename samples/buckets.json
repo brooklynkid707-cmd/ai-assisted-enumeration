@@ -1,0 +1,78 @@
+[
+  {
+    "name": "examplecorp-backups",
+    "provider": "s3",
+    "host": "examplecorp-backups.s3.amazonaws.com",
+    "public_list": true,
+    "public_read": true,
+    "public_write": false,
+    "objects": [
+      {
+        "key": "db/prod-mysql-2026-10-01.sql.gz",
+        "size": 48213311
+      },
+      {
+        "key": "db/prod-mysql-2026-09-01.sql.gz",
+        "size": 47110020
+      },
+      {
+        "key": "config/app.env",
+        "size": 1830
+      },
+      {
+        "key": "keys/deploy_id_rsa",
+        "size": 2602
+      },
+      {
+        "key": "README.txt",
+        "size": 412
+      }
+    ]
+  },
+  {
+    "name": "examplecorp-static",
+    "provider": "s3",
+    "host": "examplecorp-static.s3.amazonaws.com",
+    "public_list": false,
+    "public_read": true,
+    "public_write": false,
+    "objects": [
+      {
+        "key": "img/logo.png",
+        "size": 18233
+      },
+      {
+        "key": "css/site.css",
+        "size": 40211
+      }
+    ]
+  },
+  {
+    "name": "examplecorp-uploads",
+    "provider": "s3",
+    "host": "examplecorp-uploads.s3.amazonaws.com",
+    "public_list": true,
+    "public_read": true,
+    "public_write": true,
+    "objects": [
+      {
+        "key": "tmp/.keep",
+        "size": 0
+      }
+    ]
+  },
+  {
+    "name": "partner-example-assets",
+    "provider": "s3",
+    "host": "partner-example-assets.s3.amazonaws.com",
+    "public_list": true,
+    "public_read": true,
+    "public_write": false,
+    "objects": [
+      {
+        "key": "backup.zip",
+        "size": 10
+      }
+    ]
+  }
+]

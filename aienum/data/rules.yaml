@@ -1,0 +1,275 @@
+# Scoring rules for the deterministic triage backend.
+#
+# Each finding gets a base score from its category, then the first matching
+# "modifier" (matched by tag, service or port) overrides/adjusts it. Scores
+# are clamped to 0.0-10.0 and mapped to CVSS-style qualitative bands:
+#   0        info
+#   0.1-3.9  low
+#   4.0-6.9  medium
+#   7.0-8.9  high
+#   9.0-10   critical
+#
+# Each entry carries the ATT&CK technique an attacker would most likely use
+# NEXT after seeing this finding, plus a remediation one-liner.
+
+categories:
+  open_port:
+    base: 2.0
+    technique: T1046
+    technique_name: Network Service Discovery
+    rationale: "Reachable service enlarges the attack surface; value depends on what is behind it."
+    remediation: "Confirm the service is required; restrict with host/network firewall rules."
+    modifiers:
+      - tag: web
+        score: 3.0
+        technique: T1190
+        technique_name: Exploit Public-Facing Application
+        rationale: "Web services are the most common initial-access vector in public breach data."
+        remediation: "Front with a WAF/reverse proxy, keep the web stack patched, remove unused vhosts."
+      - service: smtp
+        score: 3.0
+        rationale: "Mail relays are probed for open relay and user enumeration."
+        remediation: "Verify relay restrictions and disable VRFY/EXPN."
+      - service: dns
+        score: 2.5
+        technique: T1590
+        technique_name: Gather Victim Network Information
+        rationale: "Authoritative DNS reveals naming conventions and may permit zone transfers."
+        remediation: "Restrict AXFR to secondaries; disable recursion on public resolvers."
+
+  remote_access:
+    base: 5.0
+    technique: T1133
+    technique_name: External Remote Services
+    rationale: "Internet-facing remote access is a direct path to an interactive session."
+    remediation: "Place behind VPN/ZTNA, enforce MFA, restrict source IPs."
+    modifiers:
+      - tag: rdp
+        score: 7.5
+        technique: T1133
+        technique_name: External Remote Services
+        rationale: "Exposed RDP is the #1 ransomware initial-access vector; password spraying and BlueKeep-class bugs follow."
+        remediation: "Remove RDP from the internet; require VPN + NLA + MFA; monitor 4625 bursts."
+      - tag: vnc
+        score: 7.0
+        rationale: "VNC commonly lacks MFA and lockout; brute force is trivial."
+        remediation: "Tunnel VNC over SSH/VPN; never expose directly."
+      - tag: winrm
+        score: 6.5
+        technique: T1021.006
+        technique_name: Remote Services - Windows Remote Management
+        rationale: "WinRM gives PowerShell remoting to anyone with valid credentials."
+        remediation: "Restrict WinRM listeners to management networks."
+      - service: ssh
+        score: 5.0
+        technique: T1110
+        technique_name: Brute Force
+        rationale: "SSH is robust but will be password-sprayed continuously; weak accounts are the risk."
+        remediation: "Key-only auth, fail2ban-style lockout, restrict source ranges."
+
+  database_exposed:
+    base: 8.0
+    technique: T1190
+    technique_name: Exploit Public-Facing Application
+    rationale: "Database listeners should never be internet-reachable; credential guessing and known CVEs apply."
+    remediation: "Bind to localhost/private network; firewall the port; rotate credentials."
+    modifiers:
+      - tag: unauthenticated
+        score: 9.5
+        technique: T1190
+        technique_name: Exploit Public-Facing Application
+        rationale: "Redis/Memcached expose no authentication by default; data read and often code execution are immediate."
+        remediation: "Firewall immediately; enable requirepass/protected-mode; bind to loopback."
+
+  admin_panel:
+    base: 7.0
+    technique: T1078
+    technique_name: Valid Accounts
+    rationale: "Administrative interfaces concentrate privilege; default/guessed credentials are routinely successful."
+    remediation: "Restrict to management network or VPN; enforce MFA; remove default accounts."
+    modifiers:
+      - tag: container
+        score: 9.5
+        technique: T1190
+        technique_name: Exploit Public-Facing Application
+        rationale: "An unauthenticated Docker API grants root on the host in one request."
+        remediation: "Disable the TCP socket or require mutual TLS."
+      - tag: cleartext
+        score: 8.0
+        technique: T1040
+        technique_name: Network Sniffing
+        rationale: "Admin credentials over plain HTTP can be captured by any on-path observer."
+        remediation: "Serve exclusively over HTTPS with HSTS."
+
+  outdated_software:
+    base: 2.0
+    technique: T1592
+    technique_name: Gather Victim Host Information
+    rationale: "Version banner lets an attacker select exploits without noisy probing."
+    remediation: "Suppress version tokens (ServerTokens Prod, server_tokens off)."
+    # version KB adjustments are applied in code: outdated=6.0, eol=7.0, notable=8.5
+
+  missing_header:
+    base: 2.5
+    per_missing: 0.5
+    max: 4.5
+    technique: T1189
+    technique_name: Drive-by Compromise
+    rationale: "Absent browser hardening headers increase the impact of XSS, clickjacking and downgrade attacks."
+    remediation: "Add CSP, HSTS, X-Frame-Options, X-Content-Type-Options and Referrer-Policy at the proxy."
+
+  info_disclosure:
+    base: 3.0
+    technique: T1592
+    technique_name: Gather Victim Host Information
+    rationale: "Leaked implementation details shorten attacker reconnaissance."
+    remediation: "Remove the disclosure; review what else the same misconfiguration exposes."
+    modifiers:
+      - tag: sensitive-file
+        score: 7.5
+        technique: T1552
+        technique_name: Unsecured Credentials
+        rationale: "Exposed .git/.env/backup artifacts routinely contain source code and secrets."
+        remediation: "Deny access to dotfiles and backups at the web server; rotate any exposed secrets."
+      - tag: sensitive-data
+        score: 8.5
+        technique: T1530
+        technique_name: Data from Cloud Storage
+        rationale: "Database dumps and keys in a public bucket are a direct data breach."
+        remediation: "Make the bucket private, audit access logs, rotate every credential in the objects."
+      - tag: axfr
+        score: 5.0
+        technique: T1590
+        technique_name: Gather Victim Network Information
+        rationale: "Zone transfer hands the attacker a complete asset inventory."
+        remediation: "Limit AXFR to secondary name servers via allow-transfer."
+      - tag: internal-ip
+        score: 3.5
+        technique: T1590
+        technique_name: Gather Victim Network Information
+        rationale: "Internal addressing aids lateral-movement planning after initial access."
+        remediation: "Serve internal names from a split-horizon DNS view only."
+      - tag: directory-listing
+        score: 4.0
+        rationale: "Directory listings expose file names, backups and application structure."
+        remediation: "Disable autoindex / directory browsing."
+
+  tls_weak:
+    base: 4.0
+    technique: T1557
+    technique_name: Adversary-in-the-Middle
+    rationale: "Weak TLS lets an on-path attacker downgrade or decrypt sessions."
+    remediation: "Disable TLS < 1.2 and weak suites; reissue certificates with modern parameters."
+    modifiers:
+      - tag: legacy
+        score: 5.0
+        rationale: "TLS 1.0/1.1 and SSLv3 are vulnerable to POODLE/BEAST-class downgrade attacks and fail PCI DSS."
+        remediation: "Disable SSLv3, TLS 1.0 and TLS 1.1."
+      - tag: weak-key
+        score: 4.5
+        rationale: "Keys under 2048 bits are within reach of well-resourced factoring."
+        remediation: "Reissue with RSA-2048+ or ECDSA P-256."
+      - tag: self-signed
+        score: 3.5
+        rationale: "Self-signed certs train users to click through warnings, enabling real interception."
+        remediation: "Issue from an internal or public CA."
+      - tag: mismatch
+        score: 3.5
+        rationale: "Name mismatch produces browser warnings and hints at forgotten vhosts."
+        remediation: "Reissue with correct SANs or remove the stale listener."
+
+  tls_expired:
+    base: 5.0
+    technique: T1557
+    technique_name: Adversary-in-the-Middle
+    rationale: "Expired certificates condition users to bypass warnings and indicate an unmaintained service."
+    remediation: "Renew the certificate and automate renewal (ACME)."
+    modifiers:
+      - tag: expiring
+        score: 2.5
+        rationale: "Expiry is imminent; an outage or warning-fatigue window is approaching."
+        remediation: "Renew before expiry; add expiry monitoring."
+
+  dns_exposure:
+    base: 3.0
+    technique: T1590
+    technique_name: Gather Victim Network Information
+    rationale: "Published hostnames reveal non-production and sensitive systems to target."
+    remediation: "Remove unneeded records; keep non-production names on internal DNS."
+    modifiers:
+      - tag: takeover
+        score: 7.0
+        technique: T1584.001
+        technique_name: Compromise Infrastructure - Domains
+        rationale: "A dangling CNAME lets an attacker claim the target and serve content under your domain."
+        remediation: "Delete the record or re-claim the upstream resource."
+      - tag: spoofing
+        score: 5.0
+        technique: T1566
+        technique_name: Phishing
+        rationale: "Weak SPF/DMARC lets attackers send mail as your domain to staff and customers."
+        remediation: "Set SPF to -all and move DMARC to p=quarantine/reject."
+      - tag: vpn-gateway
+        score: 5.0
+        technique: T1133
+        technique_name: External Remote Services
+        rationale: "VPN gateways are heavily targeted for pre-auth bugs and credential stuffing."
+        remediation: "Patch aggressively; enforce MFA."
+
+  cloud_storage_public:
+    base: 7.0
+    technique: T1530
+    technique_name: Data from Cloud Storage
+    rationale: "Anonymous bucket access exposes stored data to anyone who guesses the name."
+    remediation: "Enable Block Public Access; apply least-privilege bucket policies."
+    modifiers:
+      - tag: public-write
+        score: 9.0
+        technique: T1530
+        technique_name: Data from Cloud Storage
+        rationale: "World-writable storage allows content tampering and malware hosting under your name."
+        remediation: "Remove anonymous write immediately; audit objects for tampering."
+
+  file_sharing:
+    base: 5.0
+    technique: T1021.002
+    technique_name: Remote Services - SMB/Windows Admin Shares
+    rationale: "File-sharing protocols on the internet invite credential relay and worm-class exploits."
+    remediation: "Block 135/139/445/2049 at the perimeter."
+    modifiers:
+      - port: 445
+        score: 7.5
+        rationale: "Internet-exposed SMB is the EternalBlue/WannaCry pattern; null sessions leak users and shares."
+        remediation: "Block TCP 445 inbound; disable SMBv1; require signing."
+      - tag: nfs
+        score: 7.0
+        technique: T1039
+        technique_name: Data from Network Shared Drive
+        rationale: "Exported NFS shares are often world-mountable."
+        remediation: "Restrict exports by host; use Kerberos NFSv4."
+
+  cleartext_protocol:
+    base: 5.0
+    technique: T1040
+    technique_name: Network Sniffing
+    rationale: "Credentials transit unencrypted and are trivially captured on path."
+    remediation: "Replace with the encrypted equivalent (SSH/SFTP/HTTPS/IMAPS)."
+    modifiers:
+      - service: telnet
+        score: 8.0
+        technique: T1133
+        technique_name: External Remote Services
+        rationale: "Telnet gives interactive access with cleartext credentials and is a classic IoT/botnet target."
+        remediation: "Disable Telnet; use SSH."
+      - tag: legacy
+        score: 8.0
+        rationale: "r-services and Telnet trust-by-hostname models are unsafe on any network."
+        remediation: "Disable the service."
+      - service: ftp
+        score: 6.0
+        rationale: "FTP exposes credentials and is frequently misconfigured for anonymous access."
+        remediation: "Replace with SFTP; disable anonymous login."
+      - tag: credentials
+        score: 6.5
+        rationale: "A login form over plain HTTP exposes every submitted password."
+        remediation: "Redirect to HTTPS and set HSTS."

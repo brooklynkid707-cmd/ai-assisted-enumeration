@@ -1,0 +1,78 @@
+{
+  "domain": "example.com",
+  "source": "synthetic (passive DNS + brute force wordlist)",
+  "records": [
+    {
+      "name": "example.com",
+      "type": "A",
+      "value": "203.0.113.10"
+    },
+    {
+      "name": "www.example.com",
+      "type": "A",
+      "value": "203.0.113.10"
+    },
+    {
+      "name": "dev.example.com",
+      "type": "A",
+      "value": "203.0.113.22"
+    },
+    {
+      "name": "files.example.com",
+      "type": "A",
+      "value": "203.0.113.37"
+    },
+    {
+      "name": "mail.example.com",
+      "type": "A",
+      "value": "203.0.113.45"
+    },
+    {
+      "name": "db-backup.example.com",
+      "type": "A",
+      "value": "203.0.113.60"
+    },
+    {
+      "name": "vpn.example.com",
+      "type": "A",
+      "value": "203.0.113.80"
+    },
+    {
+      "name": "intranet.example.com",
+      "type": "A",
+      "value": "10.0.5.12"
+    },
+    {
+      "name": "old-app.example.com",
+      "type": "CNAME",
+      "value": "old-app-prod.s3-website-us-east-1.amazonaws.com",
+      "resolves": false,
+      "dangling": true
+    },
+    {
+      "name": "example.com",
+      "type": "MX",
+      "value": "10 mail.example.com"
+    },
+    {
+      "name": "example.com",
+      "type": "TXT",
+      "value": "v=spf1 ip4:203.0.113.45 +all"
+    },
+    {
+      "name": "_dmarc.example.com",
+      "type": "TXT",
+      "value": "v=DMARC1; p=none; rua=mailto:dmarc@example.com"
+    },
+    {
+      "name": "example.com",
+      "type": "NS",
+      "value": "ns1.example.com"
+    }
+  ],
+  "zone_transfer": {
+    "attempted": true,
+    "allowed": true,
+    "server": "ns1.example.com"
+  }
+}

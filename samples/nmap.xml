@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<nmaprun scanner="nmap" args="nmap -sS -sV -sC -p- -oX nmap.xml 203.0.113.0/24 198.51.100.5" start="1760677200" startstr="Fri Oct 17 05:00:00 2026" version="7.95" xmloutputversion="1.05">
+  <scaninfo type="syn" protocol="tcp" numservices="65535" services="1-65535"/>
+  <verbose level="0"/>
+  <debugging level="0"/>
+<host starttime="1760677200" endtime="1760677412">
+  <status state="up" reason="echo-reply" reason_ttl="52"/>
+  <address addr="203.0.113.10" addrtype="ipv4"/>
+  <hostnames>
+    <hostname name="www.example.com" type="PTR"/>
+  </hostnames>
+  <ports>
+    <extraports state="filtered" count="65533">
+      <extrareasons reason="no-response" count="65533"/>
+    </extraports>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="http" method="probed" conf="10" product="nginx" version="1.18.0"/>
+        <script id="http-title" output="Example Corp - Home"/>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="http" method="probed" conf="10" product="nginx" version="1.18.0" tunnel="ssl"/>
+        <script id="http-title" output="Example Corp - Home"/>
+        <script id="ssl-cert" output="Subject: commonName=www.example.com"/>
+      </port>
+  </ports>
+  <os>
+    <osmatch name="Linux 5.x" accuracy="90" line="1"/>
+  </os>
+  <times srtt="21345" rttvar="1200" to="100000"/>
+</host>
+<host starttime="1760677200" endtime="1760677412">
+  <status state="up" reason="echo-reply" reason_ttl="52"/>
+  <address addr="203.0.113.22" addrtype="ipv4"/>
+  <hostnames>
+    <hostname name="dev.example.com" type="PTR"/>
+  </hostnames>
+  <ports>
+    <extraports state="filtered" count="65531">
+      <extrareasons reason="no-response" count="65531"/>
+    </extraports>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="ssh" method="probed" conf="10" product="OpenSSH" version="7.4" extrainfo="protocol 2.0"/>
+        <script id="ssh-hostkey" output="2048 ab:cd:ef:... (RSA)"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="http" method="probed" conf="10" product="Apache httpd" version="2.4.49" extrainfo="(Unix)"/>
+        <script id="http-title" output="Dev Portal - Login"/>
+        <script id="http-server-header" output="Apache/2.4.49 (Unix)"/>
+      </port>
+      <port protocol="tcp" portid="8080">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="http" method="probed" conf="10" product="Jetty" version="9.4.z-SNAPSHOT"/>
+        <script id="http-title" output="Dashboard [Jenkins]"/>
+      </port>
+      <port protocol="tcp" portid="8443">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="http" method="probed" conf="10" product="Jetty" version="9.4.z-SNAPSHOT" tunnel="ssl"/>
+        <script id="http-title" output="Dashboard [Jenkins]"/>
+      </port>
+  </ports>
+  <os>
+    <osmatch name="Linux 3.10" accuracy="90" line="1"/>
+  </os>
+  <times srtt="21345" rttvar="1200" to="100000"/>
+</host>
+<host starttime="1760677200" endtime="1760677412">
+  <status state="up" reason="echo-reply" reason_ttl="52"/>
+  <address addr="203.0.113.37" addrtype="ipv4"/>
+  <hostnames>
+    <hostname name="files.example.com" type="PTR"/>
+  </hostnames>
+  <ports>
+    <extraports state="filtered" count="65530">
+      <extrareasons reason="no-response" count="65530"/>
+    </extraports>
+      <port protocol="tcp" portid="21">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="ftp" method="probed" conf="10" product="vsftpd" version="2.3.4"/>
+        <script id="ftp-anon" output="Anonymous FTP login allowed (FTP code 230)"/>
+      </port>
+      <port protocol="tcp" portid="23">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="telnet" method="probed" conf="10" product="Linux telnetd"/>
+      </port>
+      <port protocol="tcp" portid="139">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="netbios-ssn" method="probed" conf="10" product="Samba smbd" version="3.X - 4.X" extrainfo="workgroup: WORKGROUP"/>
+      </port>
+      <port protocol="tcp" portid="445">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="netbios-ssn" method="probed" conf="10" product="Samba smbd" version="4.5.16" extrainfo="workgroup: WORKGROUP"/>
+        <script id="smb-security-mode" output="message_signing: disabled"/>
+      </port>
+      <port protocol="tcp" portid="3389">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="ms-wbt-server" method="probed" conf="10" product="Microsoft Terminal Services"/>
+        <script id="rdp-ntlm-info" output="Target_Name: EXAMPLE, Product_Version: 6.1.7601"/>
+      </port>
+  </ports>
+  <os>
+    <osmatch name="Linux 2.6.32" accuracy="90" line="1"/>
+  </os>
+  <times srtt="21345" rttvar="1200" to="100000"/>
+</host>
+<host starttime="1760677200" endtime="1760677412">
+  <status state="up" reason="echo-reply" reason_ttl="52"/>
+  <address addr="203.0.113.45" addrtype="ipv4"/>
+  <hostnames>
+    <hostname name="mail.example.com" type="PTR"/>
+  </hostnames>
+  <ports>
+    <extraports state="filtered" count="65531">
+      <extrareasons reason="no-response" count="65531"/>
+    </extraports>
+      <port protocol="tcp" portid="25">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="smtp" method="probed" conf="10" product="Exim smtpd" version="4.92"/>
+        <script id="smtp-commands" output="mail.example.com Hello, SIZE 52428800, PIPELINING, STARTTLS, HELP"/>
+      </port>
+      <port protocol="tcp" portid="110">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="pop3" method="probed" conf="10" product="Dovecot pop3d"/>
+      </port>
+      <port protocol="tcp" portid="143">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="imap" method="probed" conf="10" product="Dovecot imapd"/>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="http" method="probed" conf="10" product="nginx" version="1.24.0" tunnel="ssl"/>
+        <script id="http-title" output="Webmail - Login"/>
+      </port>
+  </ports>
+  <os>
+    <osmatch name="Linux 4.x" accuracy="90" line="1"/>
+  </os>
+  <times srtt="21345" rttvar="1200" to="100000"/>
+</host>
+<host starttime="1760677200" endtime="1760677412">
+  <status state="up" reason="echo-reply" reason_ttl="52"/>
+  <address addr="203.0.113.60" addrtype="ipv4"/>
+  <hostnames>
+    <hostname name="db-backup.example.com" type="PTR"/>
+  </hostnames>
+  <ports>
+    <extraports state="filtered" count="65531">
+      <extrareasons reason="no-response" count="65531"/>
+    </extraports>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="ssh" method="probed" conf="10" product="OpenSSH" version="8.9p1" extrainfo="Ubuntu"/>
+      </port>
+      <port protocol="tcp" portid="3306">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="mysql" method="probed" conf="10" product="MySQL" version="5.5.62-0ubuntu0.14.04.1"/>
+        <script id="mysql-info" output="Protocol: 10, Version: 5.5.62"/>
+      </port>
+      <port protocol="tcp" portid="6379">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="redis" method="probed" conf="10" product="Redis key-value store" version="4.0.9"/>
+        <script id="redis-info" output="Version: 4.0.9, Mode: standalone, Role: master, protected-mode: no"/>
+      </port>
+      <port protocol="tcp" portid="9200">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="http" method="probed" conf="10" product="Elasticsearch REST API" version="6.8.2" extrainfo="name: node-1; cluster: backup"/>
+        <script id="http-title" output="Site doesn't have a title (application/json)."/>
+      </port>
+  </ports>
+  <os>
+    <osmatch name="Linux 4.x" accuracy="90" line="1"/>
+  </os>
+  <times srtt="21345" rttvar="1200" to="100000"/>
+</host>
+<host starttime="1760677200" endtime="1760677412">
+  <status state="up" reason="echo-reply" reason_ttl="52"/>
+  <address addr="198.51.100.5" addrtype="ipv4"/>
+  <hostnames>
+    <hostname name="portal.partner-example.net" type="PTR"/>
+  </hostnames>
+  <ports>
+    <extraports state="filtered" count="65533">
+      <extrareasons reason="no-response" count="65533"/>
+    </extraports>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="ssh" method="probed" conf="10" product="OpenSSH" version="9.6"/>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack" reason_ttl="52"/>
+        <service name="http" method="probed" conf="10" product="nginx" version="1.25.3" tunnel="ssl"/>
+        <script id="http-title" output="Partner Portal"/>
+      </port>
+  </ports>
+  <os>
+    <osmatch name="Linux" accuracy="90" line="1"/>
+  </os>
+  <times srtt="21345" rttvar="1200" to="100000"/>
+</host>
+<host>
+  <status state="down" reason="no-response" reason_ttl="0"/>
+  <address addr="203.0.113.99" addrtype="ipv4"/>
+</host>
+  <runstats>
+    <finished time="1760677412" timestr="Fri Oct 17 05:03:32 2026" summary="Nmap done; 7 IP addresses (6 hosts up) scanned in 212.41 seconds" elapsed="212.41" exit="success"/>
+    <hosts up="6" down="1" total="7"/>
+  </runstats>
+</nmaprun>

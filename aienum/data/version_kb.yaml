@@ -1,0 +1,153 @@
+# Version knowledge base used by the rules triage backend.
+#
+# This is intentionally small and curated. It is NOT a vulnerability database;
+# it encodes "is this version older than what a defender should be running"
+# plus a handful of well-known, widely exploited issues that an analyst would
+# recognise on sight. Versions are compared numerically segment by segment.
+#
+# Fields:
+#   aliases    - lowercase substrings matched against the fingerprinted product
+#   min_safe   - versions below this are flagged as outdated
+#   eol_below  - versions below this are flagged as end-of-life (higher weight)
+#   notable    - well-known issues; "below" is exclusive, "above" is inclusive
+products:
+  - name: OpenSSH
+    aliases: ["openssh"]
+    min_safe: "9.0"
+    eol_below: "7.4"
+    notable:
+      - below: "7.7"
+        cve: "CVE-2018-15473"
+        summary: "username enumeration via malformed auth packets"
+      - above: "8.5"
+        below: "9.8"
+        cve: "CVE-2024-6387"
+        summary: "regreSSHion signal-handler race (unauthenticated RCE on glibc Linux)"
+
+  - name: Apache httpd
+    aliases: ["apache httpd", "apache"]
+    min_safe: "2.4.58"
+    eol_below: "2.4.0"
+    notable:
+      - above: "2.4.49"
+        below: "2.4.51"
+        cve: "CVE-2021-41773"
+        summary: "path traversal and RCE via mod_cgi"
+      - below: "2.4.49"
+        cve: "CVE-2021-40438"
+        summary: "mod_proxy SSRF"
+
+  - name: nginx
+    aliases: ["nginx"]
+    min_safe: "1.24.0"
+    eol_below: "1.20.0"
+    notable:
+      - below: "1.20.1"
+        cve: "CVE-2021-23017"
+        summary: "resolver off-by-one memory corruption"
+
+  - name: Microsoft IIS
+    aliases: ["microsoft-iis", "iis"]
+    min_safe: "10.0"
+    eol_below: "8.5"
+    notable:
+      - below: "7.0"
+        cve: "CVE-2017-7269"
+        summary: "WebDAV ScStoragePathFromUrl buffer overflow (IIS 6.0)"
+
+  - name: PHP
+    aliases: ["php"]
+    min_safe: "8.1"
+    eol_below: "8.0"
+    notable:
+      - below: "7.4"
+        cve: "EOL"
+        summary: "PHP 5.x/7.0-7.3 no longer receive security fixes"
+
+  - name: vsftpd
+    aliases: ["vsftpd"]
+    min_safe: "3.0.3"
+    eol_below: "3.0.0"
+    notable:
+      - above: "2.3.4"
+        below: "2.3.5"
+        cve: "CVE-2011-2523"
+        summary: "backdoored release opens a shell on port 6200"
+
+  - name: ProFTPD
+    aliases: ["proftpd"]
+    min_safe: "1.3.8"
+    eol_below: "1.3.5"
+    notable:
+      - below: "1.3.5b"
+        cve: "CVE-2015-3306"
+        summary: "mod_copy unauthenticated file copy (RCE)"
+
+  - name: Microsoft Terminal Services
+    aliases: ["microsoft terminal services", "ms-wbt-server"]
+    min_safe: "10.0"
+    eol_below: "6.2"
+    notable:
+      - below: "6.3"
+        cve: "CVE-2019-0708"
+        summary: "BlueKeep pre-auth RCE in RDP (Windows 7 / 2008 R2 and older)"
+
+  - name: Samba
+    aliases: ["samba", "smbd"]
+    min_safe: "4.18"
+    eol_below: "4.15"
+    notable:
+      - below: "4.6.4"
+        cve: "CVE-2017-7494"
+        summary: "SambaCry remote code execution via writable share"
+
+  - name: MySQL
+    aliases: ["mysql"]
+    min_safe: "8.0"
+    eol_below: "5.7"
+
+  - name: MariaDB
+    aliases: ["mariadb"]
+    min_safe: "10.6"
+    eol_below: "10.4"
+
+  - name: PostgreSQL
+    aliases: ["postgresql", "postgres"]
+    min_safe: "13"
+    eol_below: "12"
+
+  - name: Redis
+    aliases: ["redis"]
+    min_safe: "7.0"
+    eol_below: "6.0"
+    notable:
+      - below: "5.0.8"
+        cve: "unauthenticated-rce-pattern"
+        summary: "unauthenticated instances allow config rewrite -> cron/SSH key write"
+
+  - name: Jenkins
+    aliases: ["jenkins"]
+    min_safe: "2.440"
+    eol_below: "2.300"
+    notable:
+      - below: "2.442"
+        cve: "CVE-2024-23897"
+        summary: "arbitrary file read through the CLI args parser"
+
+  - name: Exim
+    aliases: ["exim"]
+    min_safe: "4.97"
+    eol_below: "4.94"
+    notable:
+      - below: "4.92.3"
+        cve: "CVE-2019-15846"
+        summary: "heap overflow in TLS SNI handling (root RCE)"
+
+  - name: Microsoft Exchange
+    aliases: ["exchange", "microsoft exchange"]
+    min_safe: "15.2"
+    eol_below: "15.0"
+    notable:
+      - below: "15.2"
+        cve: "CVE-2021-26855"
+        summary: "ProxyLogon SSRF to RCE chain"

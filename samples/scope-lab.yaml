@@ -1,0 +1,7 @@
+# Lab scope: the ONLY host this file authorizes for live scanning is loopback.
+# Use it to validate the live collector against services you run locally.
+engagement: "Local lab validation"
+authorized_by: "self (localhost only)"
+allow_live: true
+targets:
+  - 127.0.0.1

@@ -1,0 +1,76 @@
+[
+  {
+    "host": "www.example.com",
+    "port": 443,
+    "certificate": {
+      "subject": "CN=www.example.com",
+      "issuer": "CN=Example Public CA R3",
+      "not_before": "2026-04-01T00:00:00Z",
+      "not_after": "2027-04-01T00:00:00Z",
+      "san": [
+        "www.example.com",
+        "example.com"
+      ],
+      "self_signed": false,
+      "key_bits": 2048,
+      "signature_algorithm": "sha256WithRSAEncryption"
+    },
+    "protocols": [
+      "TLSv1.0",
+      "TLSv1.1",
+      "TLSv1.2"
+    ],
+    "ciphers": [
+      "TLS_RSA_WITH_RC4_128_SHA",
+      "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+      "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+    ]
+  },
+  {
+    "host": "dev.example.com",
+    "port": 8443,
+    "certificate": {
+      "subject": "CN=dev.example.com",
+      "issuer": "CN=dev.example.com",
+      "not_before": "2024-02-14T00:00:00Z",
+      "not_after": "2025-02-14T00:00:00Z",
+      "san": [
+        "dev.example.com"
+      ],
+      "self_signed": true,
+      "key_bits": 1024,
+      "signature_algorithm": "sha1WithRSAEncryption"
+    },
+    "protocols": [
+      "TLSv1.2"
+    ],
+    "ciphers": [
+      "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+    ]
+  },
+  {
+    "host": "mail.example.com",
+    "port": 443,
+    "certificate": {
+      "subject": "CN=webmail.example.com",
+      "issuer": "CN=Example Public CA R3",
+      "not_before": "2026-01-10T00:00:00Z",
+      "not_after": "2027-01-10T00:00:00Z",
+      "san": [
+        "webmail.example.com"
+      ],
+      "self_signed": false,
+      "key_bits": 2048,
+      "signature_algorithm": "sha256WithRSAEncryption"
+    },
+    "protocols": [
+      "TLSv1.2",
+      "TLSv1.3"
+    ],
+    "ciphers": [
+      "TLS_AES_256_GCM_SHA384",
+      "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+    ]
+  }
+]
