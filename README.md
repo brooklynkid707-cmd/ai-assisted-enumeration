@@ -1,3 +1,5 @@
+![AI-Assisted Enumeration](docs/images/cover.png)
+
 # aienum - AI-Assisted Enumeration & Attack-Surface Triage
 
 Turn raw reconnaissance artifacts (Nmap XML, DNS, HTTP headers, TLS scans, bucket listings) into a scored, ATT&CK-mapped, attack-path-chained report - with a deterministic rules engine by default and an optional, sandboxed LLM second opinion.
